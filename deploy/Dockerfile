@@ -1,4 +1,4 @@
-FROM node:24.22.1-bookworm-slim
+FROM node:24.24.0-bookworm-slim
 ENV NODE_ENV=production
 WORKDIR /opt/vilazuni
 COPY app/package.json app/package-lock.json ./

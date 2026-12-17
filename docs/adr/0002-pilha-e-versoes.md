@@ -4,7 +4,7 @@
 
 | Camada | Escolha | Versão no código | Observação |
 |---|---|---|---|
-| Runtime | Node.js | 24.22.1 (produção e CI) | O PC de desenvolvimento tem 22.23.4; o React Router 8 pede ≥ 22.22. Boletim de segurança de 21/10/2026 exige ≥ 24.22.1 em produção. |
+| Runtime | Node.js | 24.24.0 (produção e CI) | O PC de desenvolvimento tem 22.23.4; o React Router 8 pede ≥ 22.22. A versão de segurança do Node de 07/12/2026 pede ≥ 24.24.0 em produção (antes, 24.22.1, pelo boletim de 21/10/2026). |
 | Linguagem | TypeScript | **6.0.3** | A 7.0 (compilador nativo) não traz API programática e a compatibilidade com `experimentalDecorators` + `emitDecoratorMetadata` (de que o NestJS depende) não está confirmada em fonte oficial. Rever na 7.1. |
 | API | NestJS | 12.5.1 | Injeção sempre explícita (`@Inject`), porque o executor de testes não gera metadados de tipo. |
 | Banco | PostgreSQL | 17 (CI e produção), 18 no PC | Recursos usados existem nos dois. |
