@@ -1,0 +1,70 @@
+# Trocas de versão em grupo, uma vez por semana, e só de versão publicada há pelo menos 3 dias (AG0, A28). Cada grupo
+# vira um PR só, que passa pelo CI inteiro; as versões continuam exatas no package.json.
+# No grupo entram só a versão menor e a correção; a versão principal não vem (NestJS, React, TypeScript, Vite, Vitest e
+# as outras): cada troca dessas tem plano próprio, com o CI provando.
+# Pacote ainda no 0.x (reflect-metadata, uqr): só a correção entra no grupo; a versão menor dele vem sozinha, num PR
+# próprio. O pacote interno (@vilazuni/*) é do próprio repositório e fica de fora.
+# Ficam de fora também as imagens Docker (o Node exato anda junto no Dockerfile e no CI) e os apps móveis.
+# O app anterior (app/) recebe a proposta como as outras pastas; mesclar continua sendo pedido explícito.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: America/Sao_Paulo
+    cooldown:
+      default-days: 3
+    groups:
+      v1:
+        patterns: ['*']
+        exclude-patterns:
+          - '@vilazuni/*'
+          - 'reflect-metadata'
+          - 'uqr'
+        update-types: ['minor', 'patch']
+      v1-0x:
+        patterns:
+          - 'reflect-metadata'
+          - 'uqr'
+        update-types: ['patch']
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@vilazuni/*'
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: npm
+    directory: /app
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: America/Sao_Paulo
+    cooldown:
+      default-days: 3
+    groups:
+      app:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+    open-pull-requests-limit: 1
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: America/Sao_Paulo
+    cooldown:
+      default-days: 3
+    groups:
+      acoes:
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+    open-pull-requests-limit: 1

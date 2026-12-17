@@ -30,3 +30,5 @@ Administração condominial (web/PWA + Android). Piloto: Condomínio Chandra. **
 ## Fluxo
 
 Branch → PR → CI verde → merge squash. Testes que falham sem a correção. O app anterior (`app/`, `deploy/`) só muda por pedido explícito.
+
+O CI também roda, a cada envio, o job `segredos e os workflows` (o gitleaks nos commits novos e o zizmor nos workflows); as ações ficam presas pelo commit. O Dependabot (`.github/dependabot.yml`) abre às segundas um PR por grupo com as versões menores publicadas há 3 dias ou mais; a versão principal não vem.

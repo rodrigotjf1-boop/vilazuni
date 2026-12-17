@@ -1,4 +1,4 @@
-FROM node:24.22.1-bookworm-slim AS build
+FROM node:24.24.0-bookworm-slim AS build
 WORKDIR /opt/vilazuni
 COPY package.json package-lock.json tsconfig.base.json ./
 COPY apps/api/package.json apps/api/package.json
@@ -12,7 +12,7 @@ RUN npm run build \
     && find apps/web/dist -name '*.map' -delete \
     && npm prune --omit=dev --ignore-scripts
 
-FROM node:24.22.1-bookworm-slim AS runtime
+FROM node:24.24.0-bookworm-slim AS runtime
 WORKDIR /opt/vilazuni
 ENV NODE_ENV=production PORT=3100 VILAZUNI_WEB_DIR=/opt/vilazuni/apps/web/dist
 COPY --from=build /opt/vilazuni/node_modules ./node_modules
