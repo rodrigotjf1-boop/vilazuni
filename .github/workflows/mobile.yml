@@ -8,25 +8,29 @@ on:
         default: https://example.invalid
   pull_request:
     paths: ['mobile/**', '.github/workflows/mobile.yml']
+# O token só lê o repositório e nenhum checkout guarda a credencial (AG0, A27). As ações vêm presas pelo commit, com a
+# versão no comentário. A origem digitada no disparo chega aos comandos só por variável de ambiente.
 permissions:
   contents: read
 jobs:
   android:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
         with:
           gradle-version: '8.11.1'
       - run: gradle --no-daemon --console=plain assembleDebug
         working-directory: mobile/android
         env:
           VILAZUNI_ORIGIN: ${{ inputs.origin || 'https://example.invalid' }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: vilazuni-android-avaliacao
           path: mobile/android/app/build/outputs/apk/debug/*.apk
@@ -34,7 +38,9 @@ jobs:
   ios:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: brew install xcodegen
       - run: xcodegen generate
         working-directory: mobile/ios
@@ -42,7 +48,7 @@ jobs:
         working-directory: mobile/ios
         env:
           VILAZUNI_ORIGIN: ${{ inputs.origin || 'https://example.invalid' }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: vilazuni-ios-simulador
           path: mobile/ios/build/Build/Products/Debug-iphonesimulator/*.app
