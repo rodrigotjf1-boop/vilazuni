@@ -26,7 +26,8 @@
   );
 }
 .world-shell.is-locked .world-vignette {
-  background: linear-gradient(180deg, #f3f9fbcc 0%, #f3f9fb33 16%, transparent 30%),
+  background:
+    linear-gradient(180deg, #f3f9fbcc 0%, #f3f9fb33 16%, transparent 30%),
     linear-gradient(0deg, #0b3a4a33 0%, transparent 22%);
 }
 

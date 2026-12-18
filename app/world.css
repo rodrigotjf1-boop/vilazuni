@@ -32,8 +32,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, #ecf1e9c4, transparent 43%),
-    linear-gradient(0deg, #173e3c14, transparent 20%);
+  background:
+    linear-gradient(90deg, #ecf1e9c4, transparent 43%), linear-gradient(0deg, #173e3c14, transparent 20%);
 }
 .world-top {
   position: absolute;
