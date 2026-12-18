@@ -10,12 +10,16 @@ on:
     paths: ['mobile/**', '.github/workflows/mobile.yml']
 # O token só lê o repositório e nenhum checkout guarda a credencial (AG0, A27). As ações vêm presas pelo commit, com a
 # versão no comentário. A origem digitada no disparo chega aos comandos só por variável de ambiente.
+# O primeiro passo de cada job é o harden-runner (AG0, A30), que só anota cada conexão que o executor abre.
 permissions:
   contents: read
 jobs:
   android:
     runs-on: ubuntu-latest
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -38,6 +42,9 @@ jobs:
   ios:
     runs-on: macos-15
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
