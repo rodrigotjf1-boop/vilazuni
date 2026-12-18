@@ -19,9 +19,12 @@
     "format:check": "prettier --check \"packages/*/src/**/*.ts\" \"apps/*/src/**/*.{ts,tsx}\" \"apps/*/test/**/*.ts\" \"apps/web/e2e/**/*.ts\""
   },
   "devDependencies": {
-    "@types/node": "24.19.2",
-    "prettier": "3.3.3",
+    "@types/node": "24.19.5",
+    "prettier": "3.10.3",
     "typescript": "6.0.3",
-    "vitest": "5.1.0"
+    "vitest": "5.1.2"
+  },
+  "allowScripts": {
+    "fsevents": false
   }
 }

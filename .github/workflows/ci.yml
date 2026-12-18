@@ -5,6 +5,13 @@ on:
   pull_request:
 # O token do GitHub em cada job só lê o repositório, e nenhum checkout guarda a credencial no .git do executor (AG0,
 # A27: o zizmor confere). As ações vêm presas pelo commit, com a versão no comentário; o Dependabot as atualiza (A28).
+#
+# O primeiro passo de cada job é o harden-runner (AG0, A30), que anota cada conexão que o executor abre
+# (egress-policy: audit = só anota, não barra). Nos jobs que instalam do npm (application e v1), as peças vêm pelo
+# Secure Registry dele: versão publicada há menos de 3 dias (o mesmo prazo do Dependabot e do .npmrc) e peça conhecida
+# como comprometida não são entregues, e o npm ci para. Por isso o setup-node vai sem o cache do npm: a peça que viesse
+# do cache não passaria pelo registro. O npm ci segue com --ignore-scripts (nenhum script de peça roda aqui); a
+# política das peças para as outras instalações mora no .npmrc da raiz e no app/.npmrc (A45).
 permissions:
   contents: read
 jobs:
@@ -20,6 +27,13 @@ jobs:
         ports: ['5432:5432']
         options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+          secure-registry: |
+            npm:
+              cooldown:
+                days: 3
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -27,8 +41,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24.24.0'
-          cache: npm
-          cache-dependency-path: app/package-lock.json
+          package-manager-cache: false
       - run: npm ci --ignore-scripts
         working-directory: app
       - name: Formatação (prettier)
@@ -65,14 +78,20 @@ jobs:
       # banco NOVO por rodada (apps/api/test/global-setup.ts); senha só do CI, sem valor real
       VZ_TEST_ADMIN_URL: postgresql://postgres:synthetic-ci-only@127.0.0.1:5432/postgres
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
+          secure-registry: |
+            npm:
+              cooldown:
+                days: 3
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24.24.0'
-          cache: npm
-          cache-dependency-path: package-lock.json
+          package-manager-cache: false
       - run: npm ci --ignore-scripts
       - name: Formatação (prettier)
         run: npm run format:check
@@ -105,6 +124,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
