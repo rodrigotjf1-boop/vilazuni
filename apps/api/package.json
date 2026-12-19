@@ -14,10 +14,10 @@
     "limpar:demo": "node dist/cli/limpar-demo.js"
   },
   "dependencies": {
-    "@aws-sdk/client-sesv2": "3.1189.0",
-    "@nestjs/common": "12.6.3",
-    "@nestjs/core": "12.6.3",
-    "@nestjs/platform-express": "12.6.3",
+    "@aws-sdk/client-sesv2": "3.1191.0",
+    "@nestjs/common": "12.7.1",
+    "@nestjs/core": "12.7.1",
+    "@nestjs/platform-express": "12.7.1",
     "@noble/ciphers": "2.5.0",
     "@node-rs/argon2": "2.2.2",
     "@vilazuni/domain": "1.0.0-alpha.0",
